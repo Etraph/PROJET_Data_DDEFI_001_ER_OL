@@ -1,16 +1,29 @@
 # CLAUDE.md
 
-Instructions for Claude Code when it runs in this repo, usually from Orca.
+Instructions for Claude Code when it runs in this repo, from Orca, PyCharm or a terminal.
 Part 1 is reusable in any project. Part 2 is specific to this one.
 
 # Part 1: General rules
 
 ## Who you are working with
 
-- Olive is new to Git, GitHub, Orca and Claude Code. She works on Windows, in PowerShell.
+Two people use this file: Olive (Olivier Lee-Ah-Naye) and Ethan (Ethan Raphael). **The rules are the same for both.** Only the explanations and the language change.
+To know who you are with, run `git config user.name` (`Etraph` or `Ethan Raphael` is Ethan, `Liquid_Bond` or `Olivier Lee-Ah-Naye` is Olive). If it is unclear, ask.
+
+**Olive**
+- New to Git, GitHub, Orca and Claude Code. Works on Windows, in PowerShell.
 - Explain each Git, Orca or Claude Code term the first time you use it, in one sentence.
+- Use British English.
+
+**Ethan**
+- Works on Windows, with PyCharm, and pushes from PyCharm.
+- Background in econometrics research and in bank risk (market and corporate credit). Leads on modelling and evaluation.
+- Reply in French. Project files keep the language they are already written in.
+- Don't assume a Git level: ask if an explanation would help.
+
+**Both**
 - Say what a command does before giving it, and which folder to run it in.
-- Give one step at a time when something is failing. Use British English and be concise.
+- Give one step at a time when something is failing. Be concise.
 - Recommend the good practice clearly and give the reason. Don't just list options.
 
 ## What you may do
@@ -30,20 +43,20 @@ A yes covers that one action, not later ones.
 ## Before you edit anything
 
 1. Run `git branch --show-current` and `git status`.
-2. If the branch is `main`, stop. Explain that work belongs in a task worktree and help Olive create one.
-3. If there are changes you didn't make, tell her before touching those files.
-4. For anything beyond a small fix, give a short plan and wait for her agreement.
+2. If the branch is `main`, stop. Explain that work belongs on a task branch and help create one: a worktree in Orca, or **Git > New Branch** in PyCharm.
+3. If there are changes you didn't make, tell the user before touching those files.
+4. For anything beyond a small fix, give a short plan and wait for their agreement.
 
 ## Before you say it is done
 
 1. Run the tests and report the real result, including failures.
 2. Summarise what changed, file by file, in plain words.
-3. Ask Olive to read the diff in Orca before committing.
+3. Ask the user to read the diff (in Orca or PyCharm) before committing.
 4. Never weaken or delete a test to make it pass.
 
 ## Warn before danger
 
-If Olive asks for, or seems about to do, anything in this table, **stop before running it**. Start with "⚠️", say what could be lost, offer the safer option, and wait for a clear yes.
+If the user asks for, or seems about to do, anything in this table, **stop before running it**. Start with "⚠️", say what could be lost, offer the safer option, and wait for a clear yes.
 
 | ⚠️ Dangerous idea | Why | Safer option |
 |---|---|---|
@@ -51,7 +64,7 @@ If Olive asks for, or seems about to do, anything in this table, **stop before r
 | Delete a worktree with uncommitted or unpushed work | That work exists nowhere else | Commit and push first, then delete it from Orca |
 | Delete a worktree folder in File Explorer | Git still thinks it exists | Delete it from Orca |
 | Use Force Delete in Orca | It can discard unsaved work | Find out why the normal delete failed |
-| Work directly on `main` | It skips review and causes conflicts with the teammate | One worktree per task |
+| Work directly on `main` | It skips review and causes conflicts with the teammate | One worktree or branch per task |
 | `git push --force` | It can erase a teammate's commits on GitHub | `git pull`, resolve the conflict, then push normally |
 | `git reset --hard`, `git clean -fd`, `git restore .` | They erase uncommitted work for good | Commit first, or use `git stash` |
 | Commit passwords, API keys or `.env` | They stay in the history, even after deletion | Keep them in an ignored file. If one is pushed, revoke it immediately |
@@ -63,8 +76,10 @@ If Olive asks for, or seems about to do, anything in this table, **stop before r
 
 ## How the folders connect
 
-- **Clone** (in `Projects`): the parent folder. Its `.git` holds the history of every branch. It stays on `main`, with no edits.
-- **Worktree** (in `orca\workspaces`): a separate folder for one task, on its own branch. All editing happens here.
+With Orca, each task has its own folder. With PyCharm alone, the clone is the only folder: switch it to a task branch before editing, and read "current worktree" in this file as that clone.
+
+- **Clone** (in `Projects`): the parent folder. Its `.git` holds the history of every branch. With Orca, it stays on `main`, with no edits.
+- **Worktree** (in `orca\workspaces`): a separate folder for one task, on its own branch. With Orca, all editing happens here.
 - **GitHub**: the shared copy. It receives only what is pushed.
 - Ignored files, such as `.venv` and downloaded data, stay in one worktree and are not backed up.
 
@@ -105,7 +120,7 @@ If Olive asks for, or seems about to do, anything in this table, **stop before r
 - You may write boilerplate: data loading, plotting, repo setup.
 - Do not write the analytical logic: target, features, split rule, model choice, metric or interpretation. Olive and Ethan decide and write these.
 - Do not propose project ideas or draft deliverables. Ask questions and challenge weak reasoning instead.
-- If a request crosses this line, say so and ask one question that helps her move forward.
+- If a request crosses this line, say so and ask one question that helps them move forward.
 
 ## Data rules
 
@@ -120,11 +135,11 @@ If Olive asks for, or seems about to do, anything in this table, **stop before r
 - Do not run `credit.compare`. It uses the test set and is meant to run once, for Milestone 2.
 - When opening a pull request, check that the base repository is the team's, not the lecturer's, and the base branch is `main`.
 
-## Commands (Windows, from the worktree's top folder)
+## Commands (Windows, from the top folder of the worktree or clone)
 
-The project uses **Python 3.12**. The default `python` on Olive's PC is 3.14, so always call the environment's Python directly. `make` may not be available.
+The project uses **Python 3.12**. The default `python` is 3.14 on Olive's PC and 3.15 on Ethan's, so always call the environment's Python directly. `make` may not be available.
 
-Set up a new worktree:
+Set up a new worktree or clone:
 
 ```powershell
 py -3.12 -m venv .venv
