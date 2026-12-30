@@ -1,7 +1,7 @@
 """Les données HICP en première publication : téléchargement Eurostat et tables au format long.
 
-Source : Eurostat, API Statistics, zone euro à composition changeante (geo = EA). Réutilisation libre
-à condition de citer la source.
+Source : Eurostat, API Statistics, zone euro à composition changeante (geo = EA) : son périmètre
+évolue avec les adhésions à la zone euro. Réutilisation libre à condition de citer la source.
 
 Deux jeux de données se succèdent, et on ne les mélange pas :
 - prc_hicp_fp (ECOICOP v1) s'arrête en décembre 2025 : on le garde jusque-là ;
